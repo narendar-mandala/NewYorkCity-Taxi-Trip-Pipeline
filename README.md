@@ -136,47 +136,21 @@ Gets the data ready for Power BI by:
 
 ## Data Pipeline Flow
 
-+---------------------------+
-|  Raw CSV / Parquet Data   |
-+---------------------------+
-         |
-         v
-+-----------------------+
-|   Data Exploration    |
-|  (Understand the data)|
-+-----------------------+
-         |
-         v
-+-----------------------+
-|    Data Cleaning      |
-|  (Remove bad records) |
-+-----------------------+
-         |
-         v
-+--------------------------+
-|   Feature Engineering    |
-|   (Add useful columns)   |
-+--------------------------+
-         |
-         v
-+------------------------+
-|  Quality Validation    |
-|   (Check our work)     |
-+------------------------+
-         |
-         v
-+----------------------------+
-|  Create Analytics Tables   |
-|   (Summarize for insights) |
-+----------------------------+
-         |
-         v
-+----------------------------+
-|     Power BI Dashboard     |
-|    (Visualize results)     |
-+----------------------------+
-
-
+```
+Raw CSV Data
+    ↓
+Data Exploration (understand the data)
+    ↓  
+Data Cleaning (remove bad records)
+    ↓
+Feature Engineering (add useful columns)
+    ↓
+Quality Validation (check our work)
+    ↓
+Create Analytics Tables (summarize for insights)
+    ↓
+Power BI Dashboard (visualize results)
+```
 ## Key Files
 
 - **Notebooks**: The 6 Python files that process the data
