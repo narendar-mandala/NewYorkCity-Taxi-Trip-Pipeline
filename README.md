@@ -2,6 +2,9 @@
 
 A data engineering project that processes NYC taxi trip data using Databricks and creates visualizations in Power BI.
 
+<img width="2860" height="1220" alt="databricks_reference_architecture" src="https://github.com/user-attachments/assets/f2a0d539-86e8-4071-9df8-e4296718c132" />
+
+
 ## What This Project Does
 
 This project takes raw NYC taxi data and transforms it into clean, analyzable data through a series of steps:
@@ -35,7 +38,7 @@ nyc-taxi-pipeline/
 ### Prerequisites
 - Databricks account (free Community Edition works)
 - Power BI Desktop (free)
-- NYC taxi dataset uploaded to Databricks
+- NYC taxi dataset uploaded to Databricks - download the data from this public repository here (https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
 
 ### Step 1: Upload Data
 1. Download NYC taxi data (CSV format)
@@ -45,23 +48,23 @@ nyc-taxi-pipeline/
 ### Step 2: Run the Notebooks
 Run these notebooks in order in your Databricks workspace:
 
-**01_data_exploration.py**
+**Data_Exploration_and_Profiling.py**
 - Looks at the raw data to understand what we have
 - Counts rows, checks for missing values
 - Shows sample data and basic statistics
 
-**02_data_cleaning.py**  
+**Data_Cleaning_Pipeline.py**  
 - Removes bad records (negative amounts, invalid dates, etc.)
 - Filters out extreme outliers
 - Creates clean dataset: `yellow_tripdata_clean`
 
-**03_feature_engineering.py**
+**Feature_engineering.py**
 - Adds new columns like hour of pickup, trip duration, tip percentage
 - Creates weekend/weekday flags
 - Makes data more useful for analysis
 - Creates enriched dataset: `yellow_tripdata_enriched`
 
-**04_data_quality_checks.py**
+**Data_Quality_Checks.py**
 - Validates that our cleaning worked properly
 - Checks for completeness and business rule compliance
 - Creates quality report
@@ -80,6 +83,11 @@ Run these notebooks in order in your Databricks workspace:
 2. Connect to your Databricks workspace
 3. Import the tables created in Step 2
 4. Create visualizations and dashboard
+
+Unable to upload the Power BI file here because of the file size limit. Will soon upload it to a public workspace and post the link here 
+
+<img width="1313" height="718" alt="NYC Taxi Power BI Dashboard" src="https://github.com/user-attachments/assets/948ba8f2-6eb2-4f49-a8ac-6e313721aa79" />
+
 
 ## What Each Notebook Does
 
@@ -124,23 +132,50 @@ Gets the data ready for Power BI by:
 - Exporting CSV files as backup
 - Formatting data for optimal dashboard performance
 
+<img width="1313" height="718" alt="NYC Taxi Power BI Dashboard" src="https://github.com/user-attachments/assets/9ae993f8-e65d-4fe7-9826-f915397a68a9" />
+
 ## Data Pipeline Flow
 
-```
-Raw CSV Data
-    ↓
-Data Exploration (understand the data)
-    ↓  
-Data Cleaning (remove bad records)
-    ↓
-Feature Engineering (add useful columns)
-    ↓
-Quality Validation (check our work)
-    ↓
-Create Analytics Tables (summarize for insights)
-    ↓
-Power BI Dashboard (visualize results)
-```
++---------------------------+
+|  Raw CSV / Parquet Data   |
++---------------------------+
+         |
+         v
++-----------------------+
+|   Data Exploration    |
+|  (Understand the data)|
++-----------------------+
+         |
+         v
++-----------------------+
+|    Data Cleaning      |
+|  (Remove bad records) |
++-----------------------+
+         |
+         v
++--------------------------+
+|   Feature Engineering    |
+|   (Add useful columns)   |
++--------------------------+
+         |
+         v
++------------------------+
+|  Quality Validation    |
+|   (Check our work)     |
++------------------------+
+         |
+         v
++----------------------------+
+|  Create Analytics Tables   |
+|   (Summarize for insights) |
++----------------------------+
+         |
+         v
++----------------------------+
+|     Power BI Dashboard     |
+|    (Visualize results)     |
++----------------------------+
+
 
 ## Key Files
 
@@ -148,6 +183,7 @@ Power BI Dashboard (visualize results)
 - **Power BI File**: Dashboard with charts and analysis
 - **Sample Data**: Small dataset for testing
 - **Screenshots**: Images showing what the final dashboard looks like
+- **Src**: csv / parquet files used
 
 ## Running the Project
 
