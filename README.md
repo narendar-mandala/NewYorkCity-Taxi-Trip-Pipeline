@@ -88,6 +88,8 @@ Unable to upload the Power BI file here because of the file size limit. Will soo
 
 <img width="1313" height="718" alt="NYC Taxi Power BI Dashboard" src="https://github.com/user-attachments/assets/948ba8f2-6eb2-4f49-a8ac-6e313721aa79" />
 
+<img width="1312" height="720" alt="NYC Taxi Power BI Dashboard_light_Theme" src="https://github.com/user-attachments/assets/55e45fa1-0228-4907-8b9e-84358356943c" />
+
 
 ## What Each Notebook Does
 
